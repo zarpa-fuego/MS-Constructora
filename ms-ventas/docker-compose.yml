@@ -1,0 +1,9 @@
+services:
+  ms-ventas-db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: ms_ventas
+
+    ports:
+      - "3307:3306"

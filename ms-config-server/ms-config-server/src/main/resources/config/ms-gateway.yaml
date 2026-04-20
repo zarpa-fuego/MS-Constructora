@@ -1,0 +1,31 @@
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: ms-ubigeo
+          uri: lb://ms-ubigeo
+          predicates:
+            - Path=/ubigeo/**
+          filters:
+            - StripPrefix=0
+
+        - id: ms-ventas
+          uri: lb://ms-ventas
+          predicates:
+            - Path=/venta/**
+          filters:
+            - StripPrefix=0
+
+
+server:
+  port: 8080
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8060/eureka
+  instance:
+    prefer-ip-address: true

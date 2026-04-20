@@ -1,0 +1,12 @@
+### GET
+GET http://localhost:8080/ubigeo/departamentos
+
+### POST
+
+POST localhost:8080/ubigeo/departamentos
+Content-Type: application/json
+
+{
+"nombre": "Lima",
+"codigo": "01"
+}

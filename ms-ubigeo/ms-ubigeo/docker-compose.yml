@@ -1,0 +1,10 @@
+services:
+  ubigeo-db:
+    image: mysql:latest
+    container_name: ms-ubigeo-db
+    environment:
+      MYSQL_DATABASE: ms-ubigeo
+      MYSQL_ROOT_PASSWORD: 123456
+
+    ports:
+      - "3306:3306"
